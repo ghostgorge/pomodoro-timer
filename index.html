@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>番茄时钟 - 专注工作</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍅 番茄时钟</h1>
+            <p class="subtitle">专注工作，高效计划</p>
+        </header>
+
+        <div class="timer-wrapper">
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="work">工作</button>
+                <button class="mode-btn" data-mode="short-break">短休息</button>
+                <button class="mode-btn" data-mode="long-break">长休息</button>
+            </div>
+
+            <div class="timer-display">
+                <div class="progress-ring">
+                    <svg class="progress-svg" viewBox="0 0 100 100">
+                        <circle class="progress-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress-bar" cx="50" cy="50" r="45"></circle>
+                    </svg>
+                    <div class="time-text">
+                        <span id="minutes">25</span>
+                        <span class="separator">:</span>
+                        <span id="seconds">00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">开始</span>
+                </button>
+                <button id="pauseBtn" class="btn btn-secondary" style="display: none;">
+                    <span class="btn-icon">⏸</span>
+                    <span class="btn-text">暂停</span>
+                </button>
+                <button id="resetBtn" class="btn btn-secondary">
+                    <span class="btn-icon">↻</span>
+                    <span class="btn-text">重置</span>
+                </button>
+            </div>
+
+            <div class="status">
+                <p id="statusText">准备开始专注工作</p>
+            </div>
+        </div>
+
+        <div class="work-plan">
+            <h3>📝 工作计划</h3>
+            <div class="plan-form">
+                <div class="form-group">
+                    <label for="planName">计划名称</label>
+                    <input type="text" id="planName" placeholder="例如：完成项目报告" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="planDate">日期</label>
+                    <input type="date" id="planDate">
+                </div>
+                <div class="form-group">
+                    <label for="planNote">备注</label>
+                    <textarea id="planNote" placeholder="添加备注信息..." rows="3" maxlength="200"></textarea>
+                </div>
+                <button id="savePlanBtn" class="btn btn-primary">
+                    <span class="btn-icon">💾</span>
+                    <span class="btn-text">保存计划</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="settings">
+            <h3>⚙️ 设置</h3>
+            <div class="setting-item">
+                <label>工作时间（分钟）</label>
+                <input type="number" id="workTime" value="25" min="1" max="60">
+            </div>
+            <div class="setting-item">
+                <label>短休息（分钟）</label>
+                <input type="number" id="shortBreakTime" value="5" min="1" max="30">
+            </div>
+            <div class="setting-item">
+                <label>长休息（分钟）</label>
+                <input type="number" id="longBreakTime" value="15" min="1" max="60">
+            </div>
+        </div>
+
+        <div class="history">
+            <div class="history-header">
+                <h3>📊 历史记录</h3>
+                <button id="toggleHistoryBtn" class="btn-icon-only">▼</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
